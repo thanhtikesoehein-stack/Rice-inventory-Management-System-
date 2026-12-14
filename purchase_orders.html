@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase Orders - Rice Inventory System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body { background:#f5f6f8; }
+  .sidebar { min-height:100vh; background:#1f2937; color:#fff; }
+  .sidebar a { color:#cbd5e1; text-decoration:none; display:block; padding:.6rem 1rem; border-radius:.4rem; margin-bottom:2px; }
+  .sidebar a:hover, .sidebar a.active { background:#374151; color:#fff; }
+  .sidebar h4 { color:#fff; }
+  .card-stat { border:0; border-radius:.8rem; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .table thead { background:#eef2f7; }
+  .badge-active, .badge-in_stock, .badge-received, .badge-paid, .badge-acknowledged, .badge-complete { background:#16a34a; }
+  .badge-inactive, .badge-cancelled, .badge-out_of_stock { background:#dc2626; }
+  .badge-pending, .badge-low_stock, .badge-open, .badge-partial, .badge-unpaid, .badge-ordered { background:#d97706; }
+</style>
+<script src="auth.js"></script>
+</head>
+<body>
+<div class="d-flex">
+  <nav class="sidebar p-3" style="width:230px;">
+    <h4 class="mb-4"><i class="bi bi-basket3"></i> RiceStock</h4>
+    <a href="index.html" class=""><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="products.html" class=""><i class="bi bi-box-seam"></i> Products</a>
+    <a href="categories.html" class=""><i class="bi bi-tags"></i> Categories</a>
+    <a href="inventory.html" class=""><i class="bi bi-clipboard-data"></i> Inventory</a>
+    <a href="stock_movements.html" class=""><i class="bi bi-arrow-left-right"></i> Stock Movements</a>
+    <a href="stock_alerts.html" class=""><i class="bi bi-exclamation-triangle"></i> Stock Alerts</a>
+    <a href="suppliers.html" class=""><i class="bi bi-truck"></i> Suppliers</a>
+    <a href="purchase_orders.html" class="active"><i class="bi bi-cart-check"></i> Purchase Orders</a>
+    <a href="sales.html" class=""><i class="bi bi-cash-coin"></i> Sales</a>
+    <a href="users.html" class=""><i class="bi bi-people"></i> Users</a>
+    <hr class="border-secondary">
+    <a href="login.html"><i class="bi bi-box-arrow-right"></i> Logout (Admin)</a>
+  </nav>
+  <main class="flex-grow-1 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Purchase Orders</h3>
+    </div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card card-stat p-3">
+      <h5>New Purchase Order</h5>
+      <form>
+        <div class="mb-2">
+          <label class="form-label">Supplier</label>
+          <select class="form-select">
+            <option>Golden Grain Traders</option>
+            <option>Healthy Harvest Co.</option>
+          </select>
+        </div>
+        <div class="mb-2"><label class="form-label">Order Reference</label><input type="text" class="form-control"></div>
+        <div class="mb-2"><label class="form-label">Order Date</label><input type="date" class="form-control" value="2026-08-31"></div>
+        <div class="mb-2"><label class="form-label">Expected Delivery</label><input type="date" class="form-control"></div>
+        <div class="mb-3"><label class="form-label">Remarks</label><textarea class="form-control" rows="2"></textarea></div>
+        <a href="purchase_order_view.html" class="btn btn-dark">Create & Add Items</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card card-stat p-3">
+      <h5>All Purchase Orders</h5>
+      <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead><tr><th>PO#</th><th>Supplier</th><th>Order Date</th><th>Total</th><th>Order Status</th><th>Payment</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td>PO0007 <div class="text-muted small">REF-2026-081</div></td>
+            <td>Golden Grain Traders</td><td>2026-08-29</td><td>85,000.00</td>
+            <td><span class="badge badge-received">Received</span></td>
+            <td><span class="badge badge-paid">Paid</span></td>
+            <td class="text-end"><a href="purchase_order_view.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a></td>
+          </tr>
+          <tr>
+            <td>PO0008 <div class="text-muted small">REF-2026-082</div></td>
+            <td>Healthy Harvest Co.</td><td>2026-08-30</td><td>21,000.00</td>
+            <td><span class="badge badge-ordered">Ordered</span></td>
+            <td><span class="badge badge-unpaid">Unpaid</span></td>
+            <td class="text-end"><a href="purchase_order_view.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a></td>
+          </tr>
+          <tr>
+            <td>PO0009 <div class="text-muted small">—</div></td>
+            <td>Sweet Harvest Supplies</td><td>2026-08-31</td><td>0.00</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td><span class="badge badge-unpaid">Unpaid</span></td>
+            <td class="text-end"><a href="purchase_order_view.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

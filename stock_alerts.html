@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Alerts - Rice Inventory System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body { background:#f5f6f8; }
+  .sidebar { min-height:100vh; background:#1f2937; color:#fff; }
+  .sidebar a { color:#cbd5e1; text-decoration:none; display:block; padding:.6rem 1rem; border-radius:.4rem; margin-bottom:2px; }
+  .sidebar a:hover, .sidebar a.active { background:#374151; color:#fff; }
+  .sidebar h4 { color:#fff; }
+  .card-stat { border:0; border-radius:.8rem; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .table thead { background:#eef2f7; }
+  .badge-active, .badge-in_stock, .badge-received, .badge-paid, .badge-acknowledged, .badge-complete { background:#16a34a; }
+  .badge-inactive, .badge-cancelled, .badge-out_of_stock { background:#dc2626; }
+  .badge-pending, .badge-low_stock, .badge-open, .badge-partial, .badge-unpaid, .badge-ordered { background:#d97706; }
+</style>
+<script src="auth.js"></script>
+</head>
+<body>
+<div class="d-flex">
+  <nav class="sidebar p-3" style="width:230px;">
+    <h4 class="mb-4"><i class="bi bi-basket3"></i> RiceStock</h4>
+    <a href="index.html" class=""><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="products.html" class=""><i class="bi bi-box-seam"></i> Products</a>
+    <a href="categories.html" class=""><i class="bi bi-tags"></i> Categories</a>
+    <a href="inventory.html" class=""><i class="bi bi-clipboard-data"></i> Inventory</a>
+    <a href="stock_movements.html" class=""><i class="bi bi-arrow-left-right"></i> Stock Movements</a>
+    <a href="stock_alerts.html" class="active"><i class="bi bi-exclamation-triangle"></i> Stock Alerts</a>
+    <a href="suppliers.html" class=""><i class="bi bi-truck"></i> Suppliers</a>
+    <a href="purchase_orders.html" class=""><i class="bi bi-cart-check"></i> Purchase Orders</a>
+    <a href="sales.html" class=""><i class="bi bi-cash-coin"></i> Sales</a>
+    <a href="users.html" class=""><i class="bi bi-people"></i> Users</a>
+    <hr class="border-secondary">
+    <a href="login.html"><i class="bi bi-box-arrow-right"></i> Logout (Admin)</a>
+  </nav>
+  <main class="flex-grow-1 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Stock Alerts</h3>
+    </div>
+
+<div class="card card-stat p-3">
+  <h5>Stock Alerts</h5>
+  <div class="table-responsive">
+  <table class="table table-sm table-hover align-middle">
+    <thead><tr><th>Product</th><th>Type</th><th>Qty</th><th>Reorder Lvl</th><th>Message</th><th>Status</th><th>Generated</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Shwe War Tun <div class="text-muted small">BS</div></td>
+        <td><span class="badge badge-out_of_stock">Out of Stock</span></td>
+        <td>0</td><td>10</td>
+        <td class="small">Shwe War Tun is now out_of_stock (qty: 0).</td>
+        <td><span class="badge badge-open">Open</span></td>
+        <td class="small">Aug 28, 2026 16:22</td>
+        <td class="text-end"><button class="btn btn-sm btn-outline-success">Acknowledge</button></td>
+      </tr>
+      <tr>
+        <td>Ma Jann Taw <div class="text-muted small">BM</div></td>
+        <td><span class="badge badge-low_stock">Low Stock</span></td>
+        <td>12</td><td>20</td>
+        <td class="small">Ma Jann Taw is now low_stock (qty: 12).</td>
+        <td><span class="badge badge-open">Open</span></td>
+        <td class="small">Aug 30, 2026 09:12</td>
+        <td class="text-end"><button class="btn btn-sm btn-outline-success">Acknowledge</button></td>
+      </tr>
+      <tr>
+        <td>Paw Sann Hmwae <div class="text-muted small">BK</div></td>
+        <td><span class="badge badge-low_stock">Low Stock</span></td>
+        <td>8</td><td>15</td>
+        <td class="small">Paw Sann Hmwae is now low_stock (qty: 8).</td>
+        <td><span class="badge badge-open">Open</span></td>
+        <td class="small">Aug 29, 2026 14:40</td>
+        <td class="text-end"><button class="btn btn-sm btn-outline-success">Acknowledge</button></td>
+      </tr>
+      <tr>
+        <td>747 <div class="text-muted small">B7</div></td>
+        <td><span class="badge badge-low_stock">Low Stock</span></td>
+        <td>15</td><td>20</td>
+        <td class="small">747 was low_stock (qty: 15).</td>
+        <td><span class="badge badge-acknowledged">Acknowledged</span></td>
+        <td class="small">Aug 25, 2026 10:03</td>
+        <td class="text-end"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
